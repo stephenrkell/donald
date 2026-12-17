@@ -131,7 +131,7 @@ uintptr_t __wrap_get_loadee_base_addr_hint(struct load_ctxt *ctxt)
 	 * annoying so let's approximate: pick an address 32MB before us in
 	 * the address space. (We used to use 256MB but Valgrind wants to load
 	 * PIEs at 64MB, so allowing for an unmapped zero region, ....) */
-	debug_printf(0, "Loader's load address is %p\n", (void*) ctxt->our_load_address);
+	debug_printf(1, "Loader's load address is %p\n", (void*) ctxt->our_load_address);
 	assert(ctxt->our_load_address >= 32 * 1024 * 1024);
 	return ctxt->our_load_address -  32 * 1024 * 1024;
 	// FIXME: move this logic to allocsld

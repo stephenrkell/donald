@@ -190,7 +190,7 @@ static inline void __attribute__((always_inline)) bootstrap_relocate(unsigned ch
 	ElfW(Dyn) *p_dyn = ((uintptr_t) &_DYNAMIC < (uintptr_t) at_base) ? (void*)((uintptr_t) at_base + (uintptr_t) &_DYNAMIC)
 	    : &_DYNAMIC;
 	ElfW(Sym) *dynsym_start = NULL;
-	unsigned long dynsym_nsyms = 0;
+	unsigned long dynsym_nsyms __attribute__((unused)) = 0;
 
 	void *rela_plt_start = NULL;
 	unsigned long rela_plt_sz = 0;
@@ -328,6 +328,7 @@ int start_donald(void *initial_sp)
 {
 	sp_on_entry = initial_sp;
 	preinit(sp_on_entry, &argc, &argv); // get us a sane environment
+	donald_debug_level = atoi(getenv("DONALD_DEBUG_LEVEL")?:"0");
 	// calls __init_tp... FIXME: do we really want to init musl?
 	// Perhaps we should simply fake up TLS ourselves, using __set_thread_area
 	// directly, and work entirely "underneath". Avoids fragility of depending

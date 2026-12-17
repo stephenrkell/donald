@@ -13,6 +13,9 @@
 #define MIN(a, b) ((a)<(b)?(a):(b))
 #endif
 
+/* we put this here because some clients include just this file */
+int donald_debug_level __attribute__((visibility("hidden")));
+
 #define die(s, ...) do { debug_printf(0, s , ##__VA_ARGS__); abort(); } while(0)
 
 extern int _start; /* HACK */
@@ -159,6 +162,7 @@ int load_one_phdr(unsigned long base_addr, int fd, unsigned long vaddr, unsigned
 }
 
 // in load_file() and similar we have a special way to die
+#undef die
 #define die(s, ...) do { snprintf(loadee.errmsg, sizeof loadee.errmsg, \
     DONALD_NAME ": " s , ##__VA_ARGS__); loadee.dynamic_vaddr = 0; return loadee; } while(0)
 

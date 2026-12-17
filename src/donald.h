@@ -39,7 +39,7 @@
 
 #ifndef debug_printf
 #define debug_printf(lvl, fmt, ...) \
-   do { fprintf(stderr, DONALD_NAME ": " fmt , ##__VA_ARGS__); } while(0)
+   do { if (donald_debug_level >= lvl) fprintf(stderr, DONALD_NAME ": " fmt , ##__VA_ARGS__); } while(0)
 #endif
 
 #ifndef SYSTEM_LDSO_PATH
@@ -59,6 +59,7 @@ extern ElfW(auxv_t) *p_auxv HIDDEN;
 extern unsigned long page_size HIDDEN;
 extern void *sp_on_entry HIDDEN;
 extern ElfW(Dyn) _DYNAMIC[];
+extern int donald_debug_level HIDDEN;
 
 /* FIXME: this is really a lightly expanded version of a standard SVr4 struct link_map.
  * Perhaps we can copy its initial fields? We lack l_name currently, but could use "". */
